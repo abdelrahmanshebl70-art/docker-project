@@ -1,0 +1,38 @@
+version: '3'
+services:
+ myy:
+  image: mysql
+  restart: always
+  environment:
+   MYSQL_ROOT_PASSWORD: 1234
+   MYSQL_DATABASE: wp
+   MYSQL_USER: shipl
+   MYSQL_PASSWORD: 1234
+  volumes:
+   - mysql:/var/lib/mysql
+ wordpress:
+  depends_on:
+   - myy
+  image: wordpress:latest
+  restart: always
+  ports:
+   - "8080:80"
+  environment:
+   WORDPRESS_DB_HOST: myy:3306
+   WORDPRESS_DB_USER: shipl
+   WORDPRESS_DB_PASSWORD: 1234
+   WORDPRESS_DB_NAME: wp
+  volumes:
+   ["./:/var/www/html"] 
+ phpmyadmin:
+  depends_on:
+  - myy
+  image:  phpmyadmin:latest
+  restart: always
+  ports:
+   - "8081:80"
+  environment:
+   PMA_HOST: myy
+   MYSQL_ROOT_PASSWORD: 1234
+volumes:
+ mysql: {}
