@@ -1,0 +1,16 @@
+name: ci
+on:
+ push:
+   branches: main
+concurrency: 
+ group: ${github.workflow}-${github.ref}
+ cancel-in-progress: true
+jobs:
+  myj1:
+   runs-on: ubuntu-latest
+   timeout-minutes: 15
+   steps:
+     - name: mys1
+       uses: actions/checkout@v4
+     - name: mys2
+       uses: actions/setup-python@v5
